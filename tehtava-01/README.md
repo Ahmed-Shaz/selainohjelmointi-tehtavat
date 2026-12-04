@@ -20,3 +20,6 @@ It prints "Raha ei ole". Because saldo is 0.
 0 is a falsy value. So the else block runs.
 If saldo was 10, it would print "Raha on", because 10 is a truthy value.
 Other falsy values are for example NaN, null, "", false and undefined.
+
+## 2. JS-GENERAL-T-BASICS-2
+The code does not work because cNumber is a const variable so it is giving the error. First it prints 25, then there is a TypeError. A const variable cannot be changed. We need to change const into let to get the positive result. Afetr the change it prints 25 and 30.
