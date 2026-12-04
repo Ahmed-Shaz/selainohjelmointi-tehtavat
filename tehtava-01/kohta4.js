@@ -1,6 +1,6 @@
 // 4) JS-GENERAL-P-BASICS-2 (2 points)
 // Do the exercise "FizzBuzz" from the book (Exercises, chapter 2).
-line = "";
+let line = "";
 for (let i = 1; i <= 100; i++) {       //loop from 1 to 100
     if (i % 3 === 0 && i % 5 === 0) { // check if the number is divisible by both 3 and 5
         line += "FizzBuzz ";  // append "FizzBuzz" to the line
