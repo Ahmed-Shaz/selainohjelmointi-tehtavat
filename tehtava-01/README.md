@@ -31,3 +31,9 @@ Code: [kohta3.js](kohta3.js)
 ![kohta 3a](kuvat/kohta3a.png)
 
 ![kohta 3b](kuvat/kohta3b.png)
+
+## 4. JS-GENERAL-P-BASICS-2
+
+Code: [kohta4.js](kohta4.js)
+
+![kohta 4](kuvat/kohta4.png)
