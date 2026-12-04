@@ -37,3 +37,14 @@ Code: [kohta3.js](kohta3.js)
 Code: [kohta4.js](kohta4.js)
 
 ![kohta 4](kuvat/kohta4.png)
+
+## 5. JS-ARRAY-T-BASICS-2
+### a. Can the same array contain numbers and objects at the same time?
+Yes an array can contain numbers and objects at the same time.
+
+### b. Give one example of an array method that modifies the array in place, and one example of a method that returns a modified copy of the array.
+In place method: reverse, because it reverses the original array.
+Returns a copy: concat, because it makes a new copy and the original array stays the same.
+
+### c. When checking the length of an array, are you using a property or a method of the array?
+length is a property, not a method, because we use it without ().
