@@ -48,3 +48,9 @@ Returns a copy: concat, because it makes a new copy and the original array stays
 
 ### c. When checking the length of an array, are you using a property or a method of the array?
 length is a property, not a method, because we use it without ().
+
+## 6. JS-ARRAY-P-ARRAY-PROPERTIES-1
+
+Code: [kohta6.js](kohta6.js)
+
+![kohta 6](kuvat/kohta6.png)
