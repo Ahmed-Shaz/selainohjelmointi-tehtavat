@@ -23,3 +23,11 @@ Other falsy values are for example NaN, null, "", false and undefined.
 
 ## 2. JS-GENERAL-T-BASICS-2
 The code does not work because cNumber is a const variable so it is giving the error. First it prints 25, then there is a TypeError. A const variable cannot be changed. We need to change const into let to get the positive result. Afetr the change it prints 25 and 30.
+
+## 3. JS-GENERAL-P-BASICS-1
+
+Code: [kohta3.js](kohta3.js)
+
+![kohta 3a](kuvat/kohta3a.png)
+
+![kohta 3b](kuvat/kohta3b.png)
