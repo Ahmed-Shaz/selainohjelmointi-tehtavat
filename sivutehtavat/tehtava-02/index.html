@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment</title>
+</head>
+<style>
+  /* page background, font and width */
+body {
+  font-family: Arial, sans-serif;
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 0 20px;
+  background-color: whitesmoke;
+  color: darkslategray;
+}
+
+h1 {
+  text-align: center;
+}
+
+/* each task heading gets a line below it */
+h2 {
+  margin-top: 30px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid lightgray;
+}
+
+input {
+  padding: 8px;
+  font-size: 16px;
+  border: 1px solid gray;
+  border-radius: 4px;
+}
+
+button {
+  padding: 8px 14px;
+  font-size: 16px;
+  background-color: steelblue;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: royalblue;
+}
+
+/* the box that shows the result */
+.result {
+  margin-top: 12px;
+  padding: 10px;
+  background-color: aliceblue;
+  border-left: 4px solid steelblue;
+}
+
+/* hide the box while it is still empty */
+.result:empty {
+  display: none;
+}
+</style>
+<body>
+    <h1>Assignment</h1>
+
+    <h2>1. Leap Year</h2>
+    <input type="text" id="yearInput">
+    <button id="checkLeapYearButton">Check Leap Year</button>
+    <div id="leapYearResult">Result: </div>
+
+    <script src="kohta1.js"></script>
+        
+</body>
+</html>
