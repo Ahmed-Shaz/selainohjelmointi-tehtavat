@@ -9,3 +9,36 @@ The web page (`index.html`) has a heading, a text field where the user types a y
 The code is in `kohta1.js` and the page is in `index.html`. I added comments to the code to explain how it works.
 
 ![Image](kuvat/kohta1.png)
+
+## 2. JS-ARRAY-P-CONTAINS-NUMBER-1
+
+### Function
+
+`containsNumber(numbers, aNumber)` checks whether a number can be found in an array. It returns `true` if the number is in the array and `false` if it is not. The array can contain any numbers, so the function works with any list that is given to it.
+
+The function is written as an ES5 function expression and stored in a variable:
+
+```js
+var containsNumber = function (numbers, aNumber) {
+  return numbers.indexOf(aNumber) !== -1;
+};
+```
+
+`indexOf` returns the position of the number in the array, or `-1` if the number is not found. So when the result is not `-1`, the number is in the array. I used `indexOf` instead of `includes`, because `includes` is not part of ES5.
+
+### Web page
+
+The page shows the example array `6, 4, 2, 5, 9, 7, 5, 7, 2`. The user types a number in the text field and presses the "Check Number" button. The page then shows one of these messages:
+
+- `Array contains the number x`
+- `Array doesn't contain the number x`
+
+The code is in `kohta2.js` and has comments for every part. I used `var` for the variables because the task requires ES5.
+
+Number found (2):
+
+![Number found](kuvat/kohta2a.png)
+
+Number not found (8):
+
+![Number not found](kuvat/kohta2b.png)
