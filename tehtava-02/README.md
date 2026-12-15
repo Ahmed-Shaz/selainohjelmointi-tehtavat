@@ -116,3 +116,80 @@ console.log(numbers);    // [1, 2, 3, 4] - the original did not change
 ```
 
 A copy is useful when other parts of the program also use the original array and should not be surprised by changes.
+
+## 5. JS-OBJECT-P-BASICS-1
+
+The full code is in `kohta5.js` and has comments for each part. Here are the four snippets.
+
+### 1. An object `book` with properties
+
+An object literal is written with curly brackets. Each property has a name and a value, separated by a colon. The authors are stored in an array, because a book can have more than one author.
+
+```js
+const book = {
+  isbn: "06-12-95",
+  name: "Programming an Art",
+  authors: ["Ahmed", "Me"],
+  publicationDate: "2024-06-01"
+};
+```
+
+### 2. Methods of the object
+
+The methods are functions inside the object. Inside a method, `this` means the object that the method belongs to, so `this.isbn` is the isbn of `book`. The get methods return a value, and the set methods change a value.
+
+```js
+const book = {
+  isbn: "06-12-95",
+  name: "Programming an Art",
+  authors: ["Ahmed", "Me"],
+  publicationDate: "2024-06-01",
+  getIsbn() {
+    return this.isbn;
+  },
+  setIsbn(newIsbn) {
+    this.isbn = newIsbn;
+  },
+  getAuthors() {
+    return this.authors;
+  },
+  setAuthors(newAuthors) {
+    this.authors = newAuthors;
+  }
+};
+
+console.log(book.getIsbn());       // 06-12-95
+book.setIsbn("11-11-11");
+console.log(book.getIsbn());       // 11-11-11
+console.log(book.getAuthors());    // ["Ahmed", "Me"]
+book.setAuthors(["Sara"]);
+console.log(book.getAuthors());    // ["Sara"]
+```
+
+### 3. Comparing two books by isbn
+
+Two book objects model the same book if they have the same isbn. The names and the publication dates can be different (for example a second edition).
+
+```js
+const bookOne = { isbn: "111", name: "Learn JS", authors: ["Anna"], publicationDate: "2020-01-01" };
+const bookTwo = { isbn: "111", name: "Learn JS (2nd edition)", authors: ["Anna"], publicationDate: "2023-01-01" };
+const isSameBook = bookOne.isbn === bookTwo.isbn;
+console.log(isSameBook); // true
+```
+
+### 4. Same values, same identity?
+
+No. Two objects that are created separately do not have the same identity, even if all the property values are exactly the same. The `===` operator compares the identity of objects (whether it is the very same object in memory), not their content. Only a second name for the same object has the same identity.
+
+```js
+const bookX = { isbn: "333", name: "Same Book", authors: ["Anna"], publicationDate: "2021-01-01" };
+const bookY = { isbn: "333", name: "Same Book", authors: ["Anna"], publicationDate: "2021-01-01" };
+console.log(bookX === bookY); // false: same values, but two different objects
+
+const bookZ = bookX;
+console.log(bookX === bookZ); // true: it is the same object
+```
+
+### Result in the console
+
+![Result](kuvat/kohta5.png)
