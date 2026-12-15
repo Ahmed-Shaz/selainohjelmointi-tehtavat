@@ -83,3 +83,36 @@ The user types an amount of hours in the text field (with a dot or a comma) and 
 The code is in `kohta3.js` and has comments for each part.
 
 ![Result](kuvat/kohta3.png)
+
+## 4. JS-FUNCTION-T-UNDERSTAND-LIBRARY-FUNCTIONS-1
+
+### a. What is the URL of the reference you found?
+
+https://student.cs.uwaterloo.ca/~cs349/typescript-intro/javascript/16-array-methods.html
+
+### b. What does it mean that an operation mutates an array in place?
+
+It means the method changes the original array itself. After the call, the same array has new contents, and no new array is created. For example `push` adds an item to the end of the array, and `sort` puts the items of the array in a new order:
+
+```js
+const fruits = ["apple", "banana"];
+fruits.push("cherry");
+console.log(fruits); // ["apple", "banana", "cherry"] - the original changed
+
+const numbers = [3, 1, 2];
+numbers.sort();
+console.log(numbers); // [1, 2, 3] - the original changed
+```
+
+### c. What does it mean that an operation returns a copy of an array?
+
+It means the method does not touch the original array. It builds a new array with the result and returns it, so the original stays exactly as it was. For example `filter` returns a new array with only the items that pass the test, and `toSorted` returns a new sorted array:
+
+```js
+const numbers = [1, 2, 3, 4];
+const bigNumbers = numbers.filter(n => n > 2);
+console.log(bigNumbers); // [3, 4] - a new array
+console.log(numbers);    // [1, 2, 3, 4] - the original did not change
+```
+
+A copy is useful when other parts of the program also use the original array and should not be surprised by changes.
