@@ -42,3 +42,44 @@ Number found (2):
 Number not found (8):
 
 ![Number not found](kuvat/kohta2b.png)
+
+## 3. JS-FUNCTION-P-CONVERT-TO-MINUTE-FORMAT-1
+
+### Function
+
+`convertToMinutesFormat(hoursInHundredths)` converts hours given in hundredths into hours and minutes in the format `h:mm` (for example `3.40` becomes `3:24`). It is written as an ES6 arrow function.
+
+It accepts all four formats: `x.xx`, `xx.xx`, `x,xx` and `xx,xx`. A comma is replaced with a dot first, and then the text is turned into a number with `parseFloat`.
+
+The function works like this:
+
+1. `Math.floor` gives the whole hours (3.40 gives 3).
+2. The decimal part is multiplied by 60 and rounded with `Math.round`, which gives the minutes (0.40 * 60 = 24).
+3. If the minutes are less than 10, a `0` is added in front, so that for example `0.15` becomes `0:09`.
+
+```js
+const convertToMinutesFormat = (hoursInHundredths) => {
+  const value = parseFloat(String(hoursInHundredths).replace(",", "."));
+  const hours = Math.floor(value);
+  const minutes = Math.round((value - hours) * 60);
+  const paddedMinutes = minutes < 10 ? "0" + minutes : minutes;
+  return hours + ":" + paddedMinutes;
+};
+```
+
+Examples:
+
+| Input | Result |
+|---|---|
+| 3.40 | 3:24 |
+| 3.20 | 3:12 |
+| 0.15 | 0:09 |
+| 14.80 | 14:48 |
+
+### Web page
+
+The user types an amount of hours in the text field (with a dot or a comma) and presses the "Convert" button. The page shows the result, for example `5.25 hours is 5:15 in hours and minutes`.
+
+The code is in `kohta3.js` and has comments for each part.
+
+![Result](kuvat/kohta3.png)
