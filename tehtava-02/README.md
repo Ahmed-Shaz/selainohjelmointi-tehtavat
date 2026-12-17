@@ -193,3 +193,46 @@ console.log(bookX === bookZ); // true: it is the same object
 ### Result in the console
 
 ![Result](kuvat/kohta5.png)
+
+## 6. JS-OBJECT-P-CONVERT-OUNCES-TO-GRAMS-1
+
+### Function
+
+`convertOuncesToGrams(measurements)` takes an array of measurement objects and returns a new array where all the weights are in grams with two decimals. The objects that are already in grams stay as they are.
+
+One ounce is 28.3495 grams. A helper function `ouncesToGrams` does the calculation and rounds the result to two decimals with `Math.round(x * 100) / 100`. The main function uses `map` to go through the array. If the unit of an item is `"ounce"`, it creates a new object with the object spread syntax (`{ ...item }`) and changes the unit and the weight. Otherwise the item is returned as it is.
+
+The original array is not changed, because `map` returns a new array and the changed items are new objects.
+
+```js
+const OUNCE_IN_GRAMS = 28.3495;
+
+const ouncesToGrams = (ounces) => Math.round(ounces * OUNCE_IN_GRAMS * 100) / 100;
+
+const convertOuncesToGrams = (measurements) => {
+  return measurements.map(item =>
+    item.unit === "ounce"
+      ? { ...item, unit: "gram", weight: ouncesToGrams(item.weight) }
+      : item
+  );
+};
+```
+
+### Example
+
+```js
+const measurements = [
+  { batchid: 434, unit: "ounce", weight: 12.21 },
+  { batchid: 414, unit: "gram", weight: 199.54 },
+  { batchid: 522, unit: "ounce", weight: 18.88 }
+];
+console.log(convertOuncesToGrams(measurements));
+// [{ batchid: 434, unit: "gram", weight: 346.15 },
+//  { batchid: 414, unit: "gram", weight: 199.54 },
+//  { batchid: 522, unit: "gram", weight: 535.24 }]
+console.log(measurements); // the original array has not changed
+```
+
+The code is in `kohta6.js` and has comments for each part.
+
+![Result](kuvat/kohta6.png)
