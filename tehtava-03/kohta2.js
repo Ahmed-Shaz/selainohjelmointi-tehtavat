@@ -8,7 +8,7 @@ const isLeapYear = (year) => { // Function to check if a year is a leap year.
     }
     return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0); // Return true if the year is a leap year, false otherwise.
   } catch (err) { // Catch any errors thrown in the try block.
-    console.log(err.message); // Log the error message to the console.
+    console.log(err.message); // Log the error message to the console..
   }
 };
 console.log(isLeapYear(2024)); // Test the function with a valid leap year.
