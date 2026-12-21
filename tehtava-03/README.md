@@ -11,3 +11,9 @@ The code with comments is in `kohta2.js`.
 
 ![Tulos](kuvat/kohta2.png)
 
+## 3.JS-ERROR-P-LEAPYEAR-2
+### Change the implementation of the previous task so that the try...catch statement is moved to an enclosing function tryIsLeapYear. The errors are still thrown inside isLeapYear.
+
+The code is in `kohta3.js`.
+
+![Tulos](kuvat/kohta3.png)
