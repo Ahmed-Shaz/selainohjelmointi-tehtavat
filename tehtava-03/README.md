@@ -79,3 +79,8 @@ For the text `<b>hi</b> and <b>bye</b>`:
 I use a literal `/ /` when I already know the pattern when I write the code.
 I use `new RegExp()` when the pattern comes from a variable, for example a word
 that the user types in a search box: `new RegExp(word, "gi")`.
+
+## 7.JS-REGEX-P-BUILD-REGISTER-NUMBER-1
+The code with comments is in `kohta7.js`.
+
+![Tulos](kuvat/kohta7.png)
