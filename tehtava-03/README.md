@@ -17,3 +17,7 @@ The code with comments is in `kohta2.js`.
 The code is in `kohta3.js`.
 
 ![Tulos](kuvat/kohta3.png)
+
+## JS-ERROR-P-LEAPYEAR-3 
+### Change the implementation of the previous task so that also throwing the errors is done in the enclosing function tryIsLeapYear.
+
