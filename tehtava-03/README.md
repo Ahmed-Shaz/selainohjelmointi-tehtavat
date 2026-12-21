@@ -48,4 +48,34 @@ The function checks the input, throws the error, catches it and prints the messa
 ### My choice
 I would choose way 2. The function that does the work protects itself with `throw`, and the caller decides how to show the error. This is also how `validateMember` works in my Club Register.
 
+## 6. JS-REGEX-T-EXPLAIN-1
 
+### How do regular expressions consume their input?
+A regex reads the text from left to right. Each part of the pattern takes some
+characters from the text and moves forward. The next part starts from where the
+last part stopped. If a part does not match, the regex goes back a little and
+tries again (this is called backtracking), or it starts again from the next
+character.
+
+For example, `/\d+-\d+/` on `"Room 12-45 free"` skips `Room `, then `\d+` takes
+`12`, `-` takes the dash and the last `\d+` takes `45`. The match is `12-45`.
+
+### What do parentheses around a part of a regular expression cause?
+Parentheses make a group. A group has two uses:
+- It keeps a part of the pattern together, so `+` or `*` works on the whole
+  group. For example, `/(ha)+/` matches `hahaha`.
+- It saves that part of the match, so I can use it later with `match`.
+  For example, `"KTR-482".match(/^([A-Z]{3})-(\d{3})$/)` gives the letters in
+  `m[1]` and the digits in `m[2]`.
+
+### What is the difference between Lazy and Greedy matching?
+Greedy takes as much text as it can. Lazy (with `?`) takes as little as it can.
+
+For the text `<b>hi</b> and <b>bye</b>`:
+- `/<.*>/` (greedy) matches the whole text, from the first `<` to the last `>`.
+- `/<.*?>/` (lazy) matches only `<b>`.
+
+### When do you need the RegExp constructor instead of a regular expression literal?
+I use a literal `/ /` when I already know the pattern when I write the code.
+I use `new RegExp()` when the pattern comes from a variable, for example a word
+that the user types in a search box: `new RegExp(word, "gi")`.
