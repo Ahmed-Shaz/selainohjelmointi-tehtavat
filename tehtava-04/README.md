@@ -103,3 +103,14 @@ document.body.style.backgroundColor = "blue";
 
 ### Screenshot
 ![Tulos](kuvat/kohta4.png)
+
+## 5. Event propagation and default actions
+
+### Why would you sometimes want to control event propagation?
+When we click on an element, the event goes up to its parent elements too. Sometimes we do not want this. We can stop it with `event.stopPropagation()`. For example, a card can open when we click it, and the card has a "Delete" button inside. When we click Delete, we want only the delete to happen. We do not want the card to open too.
+
+### Why would you sometimes want to prevent a default action?
+Some elements have a default action in the browser. For example, a form reloads the page when we submit it. If we want to use our own JavaScript code, we stop this with `event.preventDefault()`. For example, I use it in the form of my Club Register. The page does not reload, so I can check the input first and show an error message.
+
+### What is debouncing an event?
+Debouncing means waiting until the user stops doing something before we run the function. For example, in a search box the `input` event runs after every letter. With debouncing, the search runs only after the user stops typing for a short time. This makes the page faster, because the code does not run too many times.
