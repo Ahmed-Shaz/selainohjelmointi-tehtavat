@@ -114,3 +114,18 @@ Some elements have a default action in the browser. For example, a form reloads 
 
 ### What is debouncing an event?
 Debouncing means waiting until the user stops doing something before we run the function. For example, in a search box the `input` event runs after every letter. With debouncing, the search runs only after the user stops typing for a short time. This makes the page faster, because the code does not run too many times.
+
+## 6. Balloon
+
+Files: `kohta6.html` and `kohta6.js`
+
+### The requirement
+The page shows a balloon emoji. The up arrow makes it 10% bigger and the down arrow makes it 10% smaller. If the balloon gets too big, it explodes. The page must not scroll when we press the arrow keys.
+
+### How I made it
+I made a variable `size` for the font size of the balloon. The key function checks which arrow key was pressed. For the up arrow it multiplies the size with 1.1, and for the down arrow with 0.9. Then it sets the new size to the balloon with `style.fontSize`. I used `preventDefault()` for the arrow keys, so that the page does not scroll.
+
+When the size is bigger than 200, the balloon text changes to the explosion emoji. After that I remove the key listener with `removeEventListener`, so the keys do nothing anymore. For this I used a named function, because an anonymous function cannot be removed.
+
+### Screenshot
+![Tulos](kuvat/kohta6.png)
