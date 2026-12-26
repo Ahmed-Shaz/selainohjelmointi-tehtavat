@@ -60,3 +60,25 @@ btn.addEventListener("click", function () {
 - Pros: It keeps the code clean and separated. We can add many handlers to the same event without overwriting the old ones. It has options like `once`, `capture` and `passive`, and we can remove a handler with `removeEventListener()`.
 
 - Cons: The syntax is a little bit longer. If we want to remove the listener later, we must use a named function (not an anonymous one).
+
+## 3. Message application
+
+Files: `kohta3.html` and `kohta3.js`
+
+### The requirement
+The application has one message box. When we write something in it and click the button, the message is added below. We can add as many messages as we want. The new messages do not replace the old ones.
+
+### How I made it
+First I made the HTML file. It has a text area with 4 rows and 40 columns. It also has a placeholder text, which tells the user to write a message. Below the text area there is a button "Add a new message!". Under the button there is an empty `div`. The new messages will appear inside this `div`.
+
+Then I wrote the JavaScript file. At the top, I made three `const` variables. They keep the text area, the button and the `div`.
+
+After that, I added a click event to the button. When the button is clicked, the function does these steps:
+1. It reads the text from the text area and removes extra spaces with `trim()`.
+2. If the text is empty, it stops and does nothing.
+3. It creates a new `p` element and puts the text inside it.
+4. It adds the `p` element to the `div` below the old messages, so the old messages stay.
+5. It clears the text area and puts the cursor back in it.
+
+### Screenshot
+![Tulos](kuvat/kohta3.png)
