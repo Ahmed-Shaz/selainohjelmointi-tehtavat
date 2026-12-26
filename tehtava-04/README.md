@@ -82,3 +82,24 @@ After that, I added a click event to the button. When the button is clicked, the
 
 ### Screenshot
 ![Tulos](kuvat/kohta3.png)
+
+## 4. Background buttons
+
+Files: `kohta4.html` and `kohta4.js`
+
+### The requirement
+The page has three buttons. The first button changes the page background to blue. The second button changes it to gray. The third button changes it back to white.
+
+### How I made it
+In the HTML file I made three buttons: Blue, Gray and Reset. Each button has its own id.
+
+In the JavaScript file I made three `const` variables, one for each button. Then I added a click event to each button. When a button is clicked, the function changes the background color of the page with this line:
+
+```js
+document.body.style.backgroundColor = "blue";
+```
+
+`document.body` is the body of the page, and `style.backgroundColor` is the background color. The Gray button sets "gray" and the Reset button sets "white" in the same way.
+
+### Screenshot
+![Tulos](kuvat/kohta4.png)
