@@ -48,3 +48,21 @@ I ran it with Live Server and checked the results in the browser console
 (`getPrice(2, 150)` gives 300):
 
 ![Tulos](kuvat/kohta3.png)
+
+## 4. JS-MODULE-P-COMMONJS
+
+The same price list task, but with a CommonJS module.
+
+Files: `priceList.cjs` (the module) and `kohta4.cjs` (uses the module).
+I used the `.cjs` extension because `package.json` has `"type": "module"`,
+so Node would otherwise treat `.js` files as ES modules.
+
+The module has no `export` words. At the end of the file it uses
+`module.exports = { setPriceList, getPrice };`, and the other file loads it with
+`const { setPriceList, getPrice } = require("./priceList.cjs");`.
+`priceList` stays private inside the module.
+
+CommonJS does not run in the browser, so I ran it with Node.js
+(`node kohta4.cjs`). `getPrice(2, 150)` gives 300:
+
+![Tulos](kuvat/kohta4.png)
