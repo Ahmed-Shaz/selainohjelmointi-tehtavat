@@ -66,3 +66,27 @@ CommonJS does not run in the browser, so I ran it with Node.js
 (`node kohta4.cjs`). `getPrice(2, 150)` gives 300:
 
 ![Tulos](kuvat/kohta4.png)
+
+## 5. JS-PROMISE-T-1
+
+### a. What is the idea of ​​using promise objects in JavaScript?
+A promise is an object that stands for a result that is not ready yet.
+It starts as pending. Later it becomes either fulfilled (success, with a value)
+or rejected (failure, with an error). After that it never changes again.
+
+### b. How does a promise move to the state fulfilled?
+A promise becomes fulfilled when the function we give to `new Promise`
+calls `resolve(value)`. For example, `resolve("Pizza is ready")` inside a
+`setTimeout` makes the promise fulfilled after 2 seconds. Calling `reject(error)`
+makes it rejected instead.
+### c. How do you chain handler functions to a promise so that they run one after another?
+We chain handlers by writing `.then()` after `.then()`. Each `.then()` returns
+a new promise, so the next handler runs after the previous one. To pass a value
+to the next handler, the previous handler must `return` it. If it forgets to
+return, the next handler gets `undefined`.
+
+### d. How do you attach a handler function that runs when the promise is rejected?
+To run a handler when a promise is rejected, we use `.catch()`. It runs when
+the promise is rejected (or when an earlier step in the chain throws an error).
+The `.then()` handlers are skipped in that case. We usually put `.catch()` at the
+end of the chain, so it catches errors from all steps above it.
