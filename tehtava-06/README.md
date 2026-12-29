@@ -9,3 +9,28 @@ and only what we `export` can be used in other files with `import`.
 - Names do not clash, because the same name can be used in different files.
 - A module keeps its inner parts private, so one part cannot break another.
 - We import only what we need, and the code is easy to reuse and change.
+
+## 2. JS-MODULE-T-2
+
+### Explain the following code lines from two different module systems.
+
+```js
+const { days, months } = require("date-names"); //CommonJS (older, Node.js).
+```
+
+
+```js
+import { days, months } from "date-names"; //ES module (newer standard).
+```
+
+
+The first line uses CommonJS, the older module system of Node.js.
+`require("date-names")` loads the package, and `{ days, months }`
+takes only the `days` and `months` values out of it.
+
+The second line uses ES modules, the newer standard system.
+`import { days, months } from "date-names"` does the same job
+with the `import` keyword.
+
+Both lines give us `days` and `months` from the "date-names" package.
+Only the module system and the syntax are different.
