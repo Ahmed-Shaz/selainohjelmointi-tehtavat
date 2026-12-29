@@ -34,3 +34,17 @@ with the `import` keyword.
 
 Both lines give us `days` and `months` from the "date-names" package.
 Only the module system and the syntax are different.
+
+## 3. JS-MODULE-P-ES6
+
+The code is in two files: `priceList.js` (the module) and `kohta3.js` (uses the module).
+The module keeps `priceList` private and exports `setPriceList` and `getPrice`.
+`getPrice` finds the item by its id, picks the unit price of the biggest
+tier whose `qty` is not more than the quantity, and returns quantity x unit price.
+
+Files: `priceList.js`, `kohta3.js`, `index.html` (loads the module in the browser).
+
+I ran it with Live Server and checked the results in the browser console
+(`getPrice(2, 150)` gives 300):
+
+![Tulos](kuvat/kohta3.png)
