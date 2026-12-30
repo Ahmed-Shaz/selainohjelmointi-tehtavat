@@ -90,3 +90,31 @@ To run a handler when a promise is rejected, we use `.catch()`. It runs when
 the promise is rejected (or when an earlier step in the chain throws an error).
 The `.then()` handlers are skipped in that case. We usually put `.catch()` at the
 end of the chain, so it catches errors from all steps above it.
+
+## 6. JS-PROMISE-P-1
+
+The code is in `kohta6.js` and the page is `kohta6.html`.
+
+`getMembers(count)` wraps `XMLHttpRequest` in a Promise. In `request.onload`, if the
+status is 200 it calls `resolve(JSON.parse(request.response).results)`, otherwise it
+calls `reject(new Error("HTTP " + request.status))`. In `request.onerror` it calls
+`reject(new Error("Network error"))`.
+
+```js
+request.onload = () => {
+  if (request.status === 200) {
+    resolve(JSON.parse(request.response).results);
+  } else {
+    reject(new Error("HTTP " + request.status));
+  }
+};
+request.onerror = () => reject(new Error("Network error"));
+```
+
+`displayFiveFinnishFakeMembers` calls `getMembers(5)`. In `.then` it makes an `<li>` for
+each user with the first and last name and adds it to the list. In `.catch` it shows
+the error message on the page.
+
+Result (five Finnish fake members shown on the page):
+
+![Tulos](kuvat/kohta6.png)

@@ -11,18 +11,18 @@ export function setPriceList(thePriceList) {
 
 // Returns the total price for the given item and quantity
 export function getPrice(itemId, quantity) {
-  // Job 1: find the item in the price list by its id
+  // Find the item in the price list by its id
   const item = priceList.find((p) => p.itemid === itemId);
 
   // Job 2: find the right unit price for this quantity
   let unitPrice = 0;
   for (const tier of item.prices) {
-    // a tier counts when we buy at least its minimum quantity (qty)
+    // A tier counts when we buy at least its minimum quantity (qty)
     if (quantity >= tier.qty) {
       unitPrice = tier.price; // remember it; a later, bigger tier may replace it
     }
   }
 
-  // Job 3: total price = quantity x unit price
+  // Total price = quantity x unit price
   return quantity * unitPrice;
 }
